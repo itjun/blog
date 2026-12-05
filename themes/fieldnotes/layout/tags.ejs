@@ -1,0 +1,8 @@
+<section class="reading-page">
+  <h1 class="page-title">文章标签</h1>
+  <ul class="tag-list">
+    <% site.tags.sort('name').each(function(tag) { %>
+      <li><a href="<%- url_for(tag.path) %>"><%= tag.name %><span><%= tag.length %></span></a></li>
+    <% }); %>
+  </ul>
+</section>

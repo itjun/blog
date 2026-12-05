@@ -1,0 +1,11 @@
+<ul class="post-list">
+  <% posts.forEach(function(post) { %>
+    <li>
+      <a class="post-row" href="<%- url_for(post.path) %>">
+        <span class="post-title"><%= post.title %></span>
+        <time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY.MM.DD') %></time>
+        <span class="icon icon-arrow" aria-hidden="true"></span>
+      </a>
+    </li>
+  <% }); %>
+</ul>

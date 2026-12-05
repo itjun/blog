@@ -1,0 +1,8 @@
+<section class="archive-section" aria-labelledby="archive-title">
+  <header class="page-heading">
+    <h1 id="archive-title" class="page-title"><%= page.tag || page.category || '留在这里的笔记' %></h1>
+    <p>记录问题，也记录解题的过程。</p>
+  </header>
+  <%- partial('_partial/post-list', {posts: page.posts.toArray()}) %>
+  <%- partial('_partial/pagination') %>
+</section>

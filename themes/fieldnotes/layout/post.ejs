@@ -1,0 +1,12 @@
+<article class="reading-page">
+  <header class="page-heading">
+    <a class="back-link" href="<%- url_for('/archives/') %>">全部文章</a>
+    <h1 class="page-title"><%= page.title %></h1>
+    <p class="post-date"><time datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY.MM.DD') %></time></p>
+  </header>
+  <div class="prose"><%- page.content %></div>
+  <nav class="post-navigation" aria-label="相邻文章">
+    <% if (page.prev) { %><a href="<%- url_for(page.prev.path) %>"><span>上一篇</span><%= page.prev.title %></a><% } %>
+    <% if (page.next) { %><a href="<%- url_for(page.next.path) %>"><span>下一篇</span><%= page.next.title %></a><% } %>
+  </nav>
+</article>

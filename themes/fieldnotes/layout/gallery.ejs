@@ -1,0 +1,8 @@
+<section class="archive-section">
+  <h1 class="page-title">映像</h1>
+  <div class="gallery-grid">
+    <% Object.entries(site.data.gallery || {}).forEach(function([name, picture]) { %>
+      <figure><a href="<%= picture.full_link %>" target="_blank" rel="noopener noreferrer"><img src="<%= picture.thumb_link %>" alt="<%= name %>" loading="lazy"></a><figcaption><%= name %> · <%= picture.descr %></figcaption></figure>
+    <% }); %>
+  </div>
+</section>

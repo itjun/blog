@@ -1,0 +1,8 @@
+<section class="reading-page">
+  <h1 class="page-title">友情链接</h1>
+  <ul class="friend-list">
+    <% Object.entries(site.data.links || {}).forEach(function([name, friend]) { %>
+      <li><a class="external-link" href="<%= friend.link %>" target="_blank" rel="noopener noreferrer"><%= name %><span class="icon icon-external" aria-hidden="true"></span></a><p><%= friend.descr %></p></li>
+    <% }); %>
+  </ul>
+</section>

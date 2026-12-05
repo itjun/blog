@@ -1,0 +1,75 @@
+<% if (page.current === 1) { %>
+  <div class="story" id="story">
+    <section class="stage stage-intro stage-tone-light" aria-labelledby="intro-title">
+      <div class="stage-inner reveal hello-stage">
+        <h1 id="intro-title" class="hello-word">
+          <span class="hello-text" data-hello-text>你好</span>
+        </h1>
+      </div>
+    </section>
+
+    <% site.data.projects.forEach(function(project, index) {
+      const projectUrl = project.website || project.repository;
+      const slug = project.name.toLowerCase().replace(/\s+/g, '-');
+      const sectionId = index === 0 ? 'projects' : ('project-' + slug);
+      const titleId = 'title-' + slug;
+      // 浅色主题下按页轮换：第 1 页浅、第 2 页深、第 3 页浅…
+      const pageTone = ((index + 2) % 2 === 0) ? 'dark' : 'light';
+    %>
+      <section class="stage stage-project stage-tone-<%= pageTone %>" id="<%= sectionId %>" aria-labelledby="<%= titleId %>">
+        <div class="stage-inner stage-project-inner reveal">
+          <div class="stage-copy">
+            <p class="stage-kicker"><%= project.platforms || 'Project' %></p>
+            <h2 id="<%= titleId %>"><%= project.name %></h2>
+            <p class="stage-tagline">
+              <span data-i18n-zh><%= project.tagline %></span>
+              <span data-i18n-en><%= project.tagline_en || project.tagline %></span>
+            </p>
+            <p class="stage-lead">
+              <span data-i18n-zh><%= project.description %></span>
+              <span data-i18n-en><%= project.description_en || project.description %></span>
+            </p>
+            <p class="stage-meta"><%= project.stack %></p>
+            <a class="button primary" href="<%= projectUrl %>" target="_blank" rel="noopener noreferrer">
+              <span data-i18n-zh>打开官网</span>
+              <span data-i18n-en>Open website</span>
+            </a>
+          </div>
+          <div class="stage-visual" aria-hidden="true">
+            <img src="<%- url_for(project.icon) %>" alt="" width="256" height="256">
+          </div>
+        </div>
+      </section>
+    <% }); %>
+
+    <section class="stage stage-notes stage-tone-dark" id="notes" aria-labelledby="notes-title">
+      <div class="stage-inner reveal">
+        <div class="notes-top">
+          <h2 id="notes-title">
+            <span data-i18n-zh>留在这里的笔记</span>
+            <span data-i18n-en>Notes kept here</span>
+          </h2>
+          <a class="text-link" href="<%- url_for('/archives/') %>">
+            <span data-i18n-zh>全部文章</span>
+            <span data-i18n-en>All notes</span>
+          </a>
+        </div>
+        <% const featuredPosts = theme.featured_posts.map(title => site.posts.findOne({title})).filter(Boolean); %>
+        <%- partial('_partial/post-list', {posts: featuredPosts}) %>
+        <footer class="stage-footer">
+          <span>© <%= theme.copyright_since %>–<%= date(new Date(), 'YYYY') %> itjun</span>
+          <a href="<%= theme.github %>" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </footer>
+      </div>
+    </section>
+  </div>
+<% } else { %>
+  <section class="archive-section">
+    <h1 class="page-title">
+      <span data-i18n-zh>笔记</span>
+      <span data-i18n-en>Notes</span>
+    </h1>
+    <%- partial('_partial/post-list', {posts: page.posts.toArray()}) %>
+    <%- partial('_partial/pagination') %>
+  </section>
+<% } %>

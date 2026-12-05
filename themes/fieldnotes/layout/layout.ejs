@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <% const isHomepage = is_home() && page.current === 1; %>
+    <% const pageTitle = isHomepage ? config.title : (page.title || (is_archive() ? '全部文章' : config.title)); %>
+    <title><%= pageTitle %><%= isHomepage ? '' : ' · ' + config.title %></title>
+    <meta name="description" content="<%= is_post() && page.excerpt ? strip_html(page.excerpt).slice(0, 160) : config.description %>">
+    <meta name="theme-color" content="#ffffff">
+    <script>
+      (function () {
+        var themePref = localStorage.getItem("itjun-theme");
+        if (themePref !== "light" && themePref !== "dark" && themePref !== "system") themePref = "system";
+        var theme = themePref === "system"
+          ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+          : themePref;
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.setAttribute("data-theme-pref", themePref);
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#0a1410" : "#ffffff");
+
+        var langPref = localStorage.getItem("itjun-lang");
+        if (langPref !== "zh" && langPref !== "en" && langPref !== "system") langPref = "system";
+        var navLang = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+        var lang = langPref === "system" ? (navLang.indexOf("zh") === 0 ? "zh" : "en") : langPref;
+        document.documentElement.setAttribute("data-lang", lang);
+        document.documentElement.setAttribute("data-lang-pref", langPref);
+        document.documentElement.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+      })();
+    </script>
+    <link rel="canonical" href="<%= full_url_for(page.path || '') %>">
+    <link rel="icon" type="image/png" href="<%- url_for('/images/avatar.png') %>">
+    <meta property="og:type" content="<%= is_post() ? 'article' : 'website' %>">
+    <meta property="og:title" content="<%= pageTitle %>">
+    <meta property="og:description" content="<%= config.description %>">
+    <meta property="og:url" content="<%= full_url_for(page.path || '') %>">
+    <meta property="og:image" content="<%= full_url_for('/images/avatar.png') %>">
+    <link rel="preload" href="<%- url_for('/fonts/manrope-latin.woff2') %>" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="<%- url_for('/css/fieldnotes.css') %>">
+  </head>
+  <body<% if (isHomepage) { %> class="is-home" data-stage-theme="light"<% } %>>
+    <a class="skip-link" href="#main"><span data-i18n-zh>跳到正文</span><span data-i18n-en>Skip to content</span></a>
+    <header class="site-header" data-theme="light">
+      <div class="container header-inner">
+        <a class="wordmark" href="<%- url_for('/') %>" aria-label="itjun">itjun</a>
+        <div class="header-actions">
+          <nav class="site-nav" aria-label="Primary">
+            <a href="<%- url_for(isHomepage ? '#projects' : '/#projects') %>"><span data-i18n-zh>项目</span><span data-i18n-en>Projects</span></a>
+            <a href="<%- url_for('/archives/') %>"<% if (is_archive()) { %> aria-current="page"<% } %>><span data-i18n-zh>文章</span><span data-i18n-en>Notes</span></a>
+            <a class="nav-github" href="<%= theme.github %>" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </nav>
+          <div class="header-tools">
+            <button class="lang-toggle" type="button" data-lang-toggle aria-label="语言：跟随系统，点击切换" title="语言：跟随系统，点击切换">
+              <span class="lang-code lang-code-to-en" aria-hidden="true">EN</span>
+              <span class="lang-code lang-code-to-zh" aria-hidden="true">中</span>
+            </button>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="外观：跟随系统，点击切换浅色或深色" title="外观：跟随系统，点击切换浅色或深色">
+              <span class="theme-icon theme-icon-light" aria-hidden="true"></span>
+              <span class="theme-icon theme-icon-dark" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <%- body %>
+    </main>
+    <% if (!isHomepage) { %>
+      <footer class="site-footer container">
+        <span>© <%= theme.copyright_since %>–<%= date(new Date(), 'YYYY') %> itjun</span>
+        <nav aria-label="Footer">
+          <a href="<%= theme.github %>" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="<%- url_for('/archives/') %>"><span data-i18n-zh>文章</span><span data-i18n-en>Notes</span></a>
+        </nav>
+      </footer>
+    <% } %>
+    <script src="<%- url_for('/js/theme.js') %>" defer></script>
+    <script src="<%- url_for('/js/lang.js') %>" defer></script>
+    <% if (isHomepage) { %>
+      <script src="<%- url_for('/js/home.js') %>" defer></script>
+    <% } %>
+  </body>
+</html>
