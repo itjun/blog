@@ -1,0 +1,21 @@
+- name: 1Panel
+  icon: /images/projects/1panel.png
+  tagline: 把主机状态看清楚。
+  tagline_en: See your hosts clearly.
+  description: 复用 SSH 配置，集中查看 CPU、内存、磁盘、进程与 Docker。支持本机与远程主机。
+  description_en: Reuse your SSH config to inspect CPU, memory, disk, processes, and Docker on local and remote hosts.
+  platforms: macOS · Windows · Linux
+  stack: Go · React
+  website: https://itjun.github.io/1Panel/
+  repository: https://github.com/itjun/1Panel
+
+- name: Natty
+  icon: /images/projects/natty.png
+  tagline: New Agent TTY · 原生 Mac 终端。
+  tagline_en: New Agent TTY · a native Mac terminal.
+  description: 原生 macOS 终端与 SSH 工作区，支持分屏、文件管理和可恢复的会话历史。
+  description_en: A native macOS terminal and SSH workspace with splits, file management, and restorable session history.
+  platforms: macOS
+  stack: Swift · Ghostty
+  website: https://itjun.github.io/natty/
+  repository: https://github.com/itjun/natty
