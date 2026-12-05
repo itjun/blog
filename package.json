@@ -2,8 +2,12 @@
   "name": "hexo-site",
   "version": "0.0.0",
   "private": true,
+  "scripts": {
+    "dev": "hexo server --ip 127.0.0.1 --port 4173",
+    "build": "hexo generate"
+  },
   "hexo": {
-    "version": "5.2.0"
+    "version": "5.4.2"
   },
   "dependencies": {
     "hexo": "^5.2.0",

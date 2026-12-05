@@ -3,16 +3,16 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: itjun' Blog
+title: itjun / 手记
 subtitle:
-description:
+description: 日拱一卒，不期速成。这里记录 itjun 的开源项目与技术笔记。
 author: itjun
 language: zh-CN
-timezone:
+timezone: Asia/Shanghai
 
 # URL
 ## If your site is put in a subdirectory, set url as 'http://yoursite.com/child' and root as '/child/'
-url: https://itjun.githun.io/
+url: https://itjun.github.io
 root: /
 permalink: :year/:month/:day/:title/
 permalink_defaults:
@@ -26,6 +26,7 @@ category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
+  - "1Agent/*.html"
 
 # Writing
 new_post_name: :year-:month-:day-:title.md # File name of new posts
@@ -63,7 +64,7 @@ pagination_dir: page
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: material
+theme: fieldnotes
 
 
 # Search
