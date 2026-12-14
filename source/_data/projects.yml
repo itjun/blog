@@ -2,8 +2,8 @@
   icon: /images/projects/andrew.png
   tagline: Your Infrastructure Caretaker
   tagline_en: Your Infrastructure Caretaker
-  description: 服务器健康管理与主动运维。了解每一台主机，在故障发生之前发现问题。
-  description_en: Know your servers. Before they fail. Infrastructure health care and proactive ops.
+  description: 服务器健康管理与主动运维。远程主机与本机工作区在同一个应用里，在故障发生之前发现问题。
+  description_en: Know your servers. Before they fail. Remote hosts and your local workspace in one app — infrastructure health care and proactive ops.
   platforms: macOS · Windows · Linux
   stack: Go · React
   website: https://itjun.github.io/andrew/
