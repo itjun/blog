@@ -16,3 +16,6 @@ sync_changes.log
 sync_hook.script
 
 **/.Archive
+
+# 设计验收记录等本地测试物料
+**/design-qa.md
