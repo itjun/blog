@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Golden Gate Bridge</title>
+  <defs>
+    <clipPath id="tile">
+      <rect x="14" y="14" width="228" height="228" rx="52"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <path fill="#a8e0f9" d="M14 14h228v228H14z"/>
+    <circle fill="#fff6d6" cx="143" cy="81" r="24"/>
+    <path fill="#6eaab7" d="m14 111 25 11 27 22 42 12 57-15 21 2 56-34v80H14z"/>
+    <path fill="#1586aa" d="M14 167h228v75H14z"/>
+    <path fill="#116887" d="m14 207 62-23 53 24 65-19 48 18v35H14z"/>
+    <path stroke="#99e2ef" stroke-width="4" stroke-linecap="round" d="M101 183h27m14 11h15m-82 21h25m63 3h36"/>
+    <g transform="translate(4 32) scale(3.65)" fill="none" stroke="#e44425">
+      <path stroke-width="1.1" d="M7 26v9m5-14v14m15-14v14m5-8v8m5-8v8m5-14v14m14-14v14m5-9v9"/>
+      <path stroke-width="2.3" d="M17 9h5m-5 8h5m-5 8h5M46 9h5m-5 8h5m-5 8h5M1 29Q10 27 17 8M22 8q12 38 24 0m5 0q7 19 16 21"/>
+      <path stroke-width="3" d="M1 35h66M17 43V5m5 38V5m24 38V5m5 38V5"/>
+      <path stroke="#b73520" stroke-width="1.1" d="M1 36.5h66"/>
+      <path stroke="#ffecd1" stroke-width="2.5" d="M14 43h11m18 0h11"/>
+    </g>
+  </g>
+</svg>

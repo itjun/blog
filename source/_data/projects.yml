@@ -19,3 +19,14 @@
   stack: Swift · Ghostty
   website: https://itjun.github.io/natty/
   repository: https://github.com/itjun/natty
+
+- name: Golden Gate Bridge
+  icon: /images/projects/golden-gate-bridge.svg
+  tagline: 在浏览器里探索金门大桥
+  tagline_en: Explore the bay in 3D
+  description: 从桥面看车流穿过桥塔，或从海上看船只驶过旧金山湾。切换到夜晚，看看桥灯在水面上的倒影。
+  description_en: Watch traffic pass beneath the towers or follow ships across San Francisco Bay. Switch to night to see the bridge lights reflected in the water.
+  platforms: Web
+  stack: Three.js / WebGL
+  website: https://itjun.github.io/golden-gate-bridge/
+  repository: https://github.com/itjun/golden-gate-bridge
