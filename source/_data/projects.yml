@@ -30,3 +30,14 @@
   stack: Three.js / WebGL
   website: https://itjun.github.io/golden-gate-bridge/
   repository: https://github.com/itjun/golden-gate-bridge
+
+- name: itjun-iperf3
+  icon: /images/projects/itjun-iperf3.png
+  tagline: 两机之间，量一量网络的真实速度。
+  tagline_en: Real speed between two hosts.
+  description: 基于 iperf3 的桌面网络测速工具。选两台主机，自动分辨内网与外网路径，在每条路径上先测 A → B，再测 B → A。
+  description_en: A desktop speed test built on iperf3. Pick two hosts, detect LAN and WAN paths automatically, then measure A → B and B → A on each.
+  platforms: macOS · Windows · Linux
+  stack: Go · React
+  website: https://itjun.github.io/itjun-iperf3/
+  repository: https://github.com/itjun/itjun-iperf3
