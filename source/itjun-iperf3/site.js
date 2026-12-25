@@ -13,7 +13,7 @@
   function apply(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#0a1410" : "#fbfdfb");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#161410" : "#fffefa");
     var button = document.querySelector("[data-theme-toggle]");
     if (button) {
       button.setAttribute("aria-label", theme === "dark" ? "切换到浅色外观" : "切换到深色外观");

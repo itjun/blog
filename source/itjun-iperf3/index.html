@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbfdfb">
+  <meta name="theme-color" content="#fffefa">
   <title>itjun-iperf3 · 两机之间的网络测速</title>
   <meta name="description" content="itjun-iperf3 是一款基于 iperf3 的桌面网络测速工具。选择两台主机，自动分辨内网与外网路径，在每条路径上依次测试 A→B 与 B→A。">
   <meta property="og:title" content="itjun-iperf3 · 两机之间的网络测速">
@@ -78,75 +78,79 @@
               <span class="mock-chip">跟随系统外观</span>
             </div>
 
-            <div class="mock-pair">
-              <div class="endpoint">
-                <span class="endpoint-role">主机 A · 本机</span>
-                <strong>MacBook</strong>
-                <span class="endpoint-ip">192.168.60.12</span>
-              </div>
-              <div class="pair-link">
-                <span>A→B</span>
-                <svg viewBox="0 0 48 16" width="48" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h40M36 1l8 4-8 4M44 11H4M12 7l-8 4 8 4"/></svg>
-                <span>B→A</span>
-              </div>
-              <div class="endpoint">
-                <span class="endpoint-role">主机 B · SSH</span>
-                <strong>nas</strong>
-                <span class="endpoint-ip">192.168.60.20</span>
-              </div>
-            </div>
-
-            <div class="mock-paths">
-              <div class="path-card is-primary">
-                <div class="path-head">
-                  <span class="tag tag-lan">内网</span>
-                  <span class="path-net">192.168.60.0/24</span>
+            <div class="mock-body">
+              <div class="mock-pair">
+                <div class="endpoint">
+                  <span class="endpoint-role">主机 A · 本机</span>
+                  <strong>MacBook</strong>
+                  <span class="endpoint-ip">192.168.60.12</span>
                 </div>
-                <div class="path-speed">
-                  <strong>1.94</strong><span>Gbps</span>
+                <div class="pair-link">
+                  <span class="pair-dir-a">A→B</span>
+                  <svg viewBox="0 0 48 16" width="48" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h40M36 1l8 4-8 4M44 11H4M12 7l-8 4 8 4"/></svg>
+                  <span class="pair-dir-b">B→A</span>
                 </div>
-                <div class="direction">
-                  <span class="dir-label">A→B</span>
-                  <span class="dir-track"><i style="--w: 91%"></i></span>
-                  <span class="dir-value">940 Mbps</span>
+                <div class="endpoint">
+                  <span class="endpoint-role">主机 B · SSH</span>
+                  <strong>nas</strong>
+                  <span class="endpoint-ip">192.168.60.20</span>
                 </div>
-                <div class="direction">
-                  <span class="dir-label">B→A</span>
-                  <span class="dir-track"><i style="--w: 100%"></i></span>
-                  <span class="dir-value">1.00 Gbps</span>
-                </div>
-                <svg class="spark" viewBox="0 0 280 44" preserveAspectRatio="none" aria-hidden="true">
-                  <polyline points="0,34 16,28 32,31 48,22 64,25 80,18 96,21 112,15 128,19 144,12 160,16 176,11 192,14 208,9 224,13 240,8 256,11 280,7"/>
-                </svg>
               </div>
 
-              <div class="path-card">
-                <div class="path-head">
-                  <span class="tag tag-wan">外网</span>
-                  <span class="path-net">203.0.113.8</span>
+              <div class="mock-paths">
+                <div class="path-card is-primary">
+                  <div class="path-head">
+                    <span class="tag tag-lan">内网</span>
+                    <span class="path-net">192.168.60.0/24</span>
+                  </div>
+                  <div class="path-speed">
+                    <strong>1.94</strong><span>Gbps</span>
+                  </div>
+                  <div class="direction" data-dir="a">
+                    <span class="dir-label">A→B</span>
+                    <span class="dir-track"><i style="--w: 91%"></i></span>
+                    <span class="dir-value">940 Mbps</span>
+                  </div>
+                  <div class="direction" data-dir="b">
+                    <span class="dir-label">B→A</span>
+                    <span class="dir-track"><i style="--w: 100%"></i></span>
+                    <span class="dir-value">1.00 Gbps</span>
+                  </div>
+                  <svg class="spark" viewBox="0 0 280 44" preserveAspectRatio="none" aria-hidden="true">
+                    <polyline class="spark-a" points="0,30 16,25 32,27 48,19 64,22 80,15 96,18 112,12 128,16 144,10 160,13 176,9 192,12 208,8 224,11 240,7 256,10 280,6"/>
+                    <polyline class="spark-b" points="0,36 16,31 32,34 48,28 64,30 80,25 96,28 112,23 128,26 144,21 160,24 176,20 192,23 208,19 224,21 240,18 256,20 280,17"/>
+                  </svg>
                 </div>
-                <div class="path-speed">
-                  <strong>86.3</strong><span>Mbps</span>
-                </div>
-                <div class="direction">
-                  <span class="dir-label">A→B</span>
-                  <span class="dir-track"><i style="--w: 48%"></i></span>
-                  <span class="dir-value">42.1 Mbps</span>
-                </div>
-                <div class="direction">
-                  <span class="dir-label">B→A</span>
-                  <span class="dir-track"><i style="--w: 51%"></i></span>
-                  <span class="dir-value">44.2 Mbps</span>
-                </div>
-                <svg class="spark" viewBox="0 0 280 44" preserveAspectRatio="none" aria-hidden="true">
-                  <polyline points="0,26 16,22 32,25 48,21 64,24 80,20 96,23 112,19 128,22 144,18 160,21 176,19 192,22 208,18 224,20 240,17 256,20 280,18"/>
-                </svg>
-              </div>
-            </div>
 
-            <div class="mock-foot">
-              <span class="led"></span>
-              <span>两条路径已完成，已保存到历史记录</span>
+                <div class="path-card">
+                  <div class="path-head">
+                    <span class="tag tag-wan">外网</span>
+                    <span class="path-net">203.0.113.8</span>
+                  </div>
+                  <div class="path-speed">
+                    <strong>86.3</strong><span>Mbps</span>
+                  </div>
+                  <div class="direction" data-dir="a">
+                    <span class="dir-label">A→B</span>
+                    <span class="dir-track"><i style="--w: 48%"></i></span>
+                    <span class="dir-value">42.1 Mbps</span>
+                  </div>
+                  <div class="direction" data-dir="b">
+                    <span class="dir-label">B→A</span>
+                    <span class="dir-track"><i style="--w: 51%"></i></span>
+                    <span class="dir-value">44.2 Mbps</span>
+                  </div>
+                  <svg class="spark" viewBox="0 0 280 44" preserveAspectRatio="none" aria-hidden="true">
+                    <polyline class="spark-a" points="0,26 16,22 32,25 48,21 64,24 80,20 96,23 112,19 128,22 144,18 160,21 176,19 192,22 208,18 224,20 240,17 256,20 280,18"/>
+                    <polyline class="spark-b" points="0,31 16,28 32,30 48,27 64,29 80,26 96,28 112,25 128,27 144,24 160,26 176,25 192,27 208,24 224,25 240,23 256,25 280,23"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="mock-foot">
+                <span class="led"></span>
+                <span>两条路径已完成，已保存到历史记录</span>
+              </div>
             </div>
           </div>
           <p class="visual-note">界面示意，数值为示例数据。</p>
