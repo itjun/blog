@@ -20,7 +20,14 @@
         <div class="stage-inner stage-project-inner reveal">
           <div class="stage-copy">
             <p class="stage-kicker"><%= project.platforms || 'Project' %></p>
+            <%_ if (project.name_zh) { -%>
+            <h2 id="<%= titleId %>">
+              <span data-i18n-zh><%= project.name_zh %></span>
+              <span data-i18n-en><%= project.name %></span>
+            </h2>
+            <%_ } else { -%>
             <h2 id="<%= titleId %>"><%= project.name %></h2>
+            <%_ } -%>
             <p class="stage-tagline">
               <span data-i18n-zh><%= project.tagline %></span>
               <span data-i18n-en><%= project.tagline_en || project.tagline %></span>
