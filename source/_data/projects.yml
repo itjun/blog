@@ -47,8 +47,8 @@
   icon: /images/projects/itjun-fantasy-academy.svg
   tagline: 和小兔一起，从贝壳湾到星光岛
   tagline_en: From Shell Bay to Starlight Island
-  description: 在十座小岛上练口算、接古诗、找七大洲。孩子可以挑一门课单独练，也可以从错题本里再试一次。学习记录保存在本机。
-  description_en: Join a bunny on a ten-island adventure. Practice arithmetic, finish Chinese poems and find continents on a map. Pick one of six subjects or retry missed questions. Progress stays on your device.
+  description: 在十座小岛上练口算、接古诗、找七大洲。换到打字练习，跟着语音在电脑键盘上找到 F 和 J，再练字母、数字和标点。
+  description_en: Explore ten islands with a bunny. Solve sums, finish Chinese poems and find continents. For typing practice, follow voice prompts to find F and J on a physical keyboard, then try letters, numbers and punctuation.
   platforms: Web / macOS / Windows / Linux
   stack: Go / Wails / React
   website: https://itjun.github.io/itjun-fantasy-academy/
