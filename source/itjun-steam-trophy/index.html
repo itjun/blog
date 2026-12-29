@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>itjun-steam-trophy | Steam 成就管理器</title>
+  <meta name="description" content="在 Windows 上查找 Steam 游戏，查看成就解锁条件，管理成就和统计数据。支持浅色和深色外观。">
+  <link rel="canonical" href="https://itjun.github.io/itjun-steam-trophy/">
+  <link rel="icon" href="/images/projects/itjun-steam-trophy.svg">
+  <link rel="stylesheet" href="./site.css">
+  <script src="/js/lang.js"></script>
+  <script src="/js/theme.js"></script>
+  <script src="./preview.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="/#project-itjun-steam-trophy" class="brand"><img src="/images/projects/itjun-steam-trophy.svg" alt="" width="30" height="30">itjun-steam-trophy</a>
+    <button data-lang-toggle><span lang="zh">EN</span><span lang="en">中文</span></button>
+    <button data-theme-toggle aria-label="切换外观">
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+    </button>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="copy">
+        <div class="platform">WINDOWS x64 &nbsp; / &nbsp; WINUI 3</div>
+        <h1><span lang="zh">Steam<br>成就管理器</span><span lang="en">Steam<br>Achievement<br>Manager</span></h1>
+        <p lang="zh">还差哪几个成就？从游戏库打开一款游戏，查看解锁条件和进度，按需修改成就和统计数据。</p>
+        <p lang="en">See which achievements you’re missing. Open a game, look up unlock requirements and manage achievements and stats.</p>
+        <nav>
+          <a href="https://github.com/itjun/itjun-steam-trophy" class="primary"><img src="/icons/github.svg" alt="" width="19" height="19"><span lang="zh">查看源码</span><span lang="en">View source</span></a>
+          <a href="#build"><span lang="zh">本地运行 ↓</span><span lang="en">Build locally ↓</span></a>
+        </nav>
+      </div>
+      <figure>
+        <div class="window">
+          <div class="bar"><img src="/images/projects/itjun-steam-trophy.svg" alt="" width="17" height="17"><span lang="zh">游戏库</span><span lang="en">Library</span> &nbsp; › &nbsp; <strong lang="zh">星际航线</strong><strong lang="en">Starbound Trails</strong></div>
+          <div class="content">
+            <div class="summary"><h2><span lang="zh">成就</span><span lang="en">Achievements</span></h2><output aria-live="polite">2 / 4</output></div>
+            <progress value="2" max="4" aria-label="Achievement progress"></progress>
+            <div class="list">
+              <label>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="9" fill="#244c99"/><path d="M11 32Q17 12 37 11Q36 30 16 37L20 28Z" fill="#e0f0ff"/><circle cx="28" cy="20" r="4" fill="#327bce"/><path d="m16 33-8 7 11-3" fill="#ffbb5e"/></svg>
+                <span lang="zh">点火<small>第一次飞出大气层</small></span><span lang="en">Lift-off<small>Leave the atmosphere</small></span><input type="checkbox" checked>
+              </label>
+              <label>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="9" fill="#44377b"/><circle cx="24" cy="24" r="13" fill="#cfbaff"/><ellipse cx="24" cy="24" rx="21" ry="4" transform="rotate(-30 24 24)" stroke="#fff" fill="none" stroke-width="2"/></svg>
+                <span lang="zh">陌生星球<small>在另一颗行星着陆</small></span><span lang="en">New world<small>Land on another planet</small></span><input type="checkbox" checked>
+              </label>
+              <label>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="9" fill="#096765"/><path d="m24 5 4 15 15 4-15 4-4 15-4-15-15-4 15-4z" fill="#b9fff1"/><circle cx="36" cy="10" r="3" fill="#fff"/></svg>
+                <span lang="zh">群星之间<small>发现 10 个星系</small></span><span lang="en">Among the stars<small>Discover 10 star systems</small></span><input type="checkbox">
+              </label>
+              <label>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="9" fill="#8d4325"/><circle cx="24" cy="24" r="13" fill="#ffcb65"/><path d="M5 28h38v11H5z" fill="#8d4325"/><path d="M5 28h38m-31 6h24m-18 6h12" stroke="#fff2d3" stroke-width="2.5"/></svg>
+                <span lang="zh">归途<small>返回出发时的空间站</small></span><span lang="en">Homeward<small>Return to your first station</small></span><input type="checkbox">
+              </label>
+            </div>
+          </div>
+        </div>
+        <figcaption><span lang="zh">交互示例。勾选成就试试，操作只在本页生效。</span><span lang="en">Interactive demo. Try checking an achievement. Changes stay on this page.</span></figcaption>
+      </figure>
+    </section>
+    <section id="build">
+      <h2><span lang="zh">本地运行</span><span lang="en">Build locally</span></h2>
+      <div>
+        <p lang="zh">准备好 Windows 10 2004 或更高版本（x64）和 .NET 10 SDK，启动 Steam 并登录。下载源码后，在项目根目录运行以下命令。</p>
+        <p lang="en">Use Windows 10 version 2004 or later (x64) with the .NET 10 SDK. Sign in to Steam, download the source and run these commands in the project root.</p>
+        <pre><code>dotnet build SAM.sln -c Debug -p:Platform=x64
+.\SAM.WinUI\bin\x64\Debug\net8.0-windows10.0.22621.0\win-x64\SAM.WinUI.exe</code></pre>
+        <p lang="zh">统计数据默认只读。保存前请核对待修改项，重置成就后原解锁时间无法恢复。</p>
+        <p lang="en">Stats are read-only by default. Review your changes before saving. Resetting achievements permanently removes their unlock times.</p>
+      </div>
+    </section>
+  </main>
+  <footer><a href="/#project-itjun-steam-trophy">← itjun</a><span><span lang="zh">基于 </span><span lang="en">Adapted from </span><a href="https://github.com/gibbed/SteamAchievementManager">gibbed/SteamAchievementManager</a></span></footer>
+</body>
+</html>

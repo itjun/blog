@@ -53,3 +53,14 @@
   stack: Go / Wails / React
   website: https://itjun.github.io/itjun-fantasy-academy/
   repository: https://github.com/itjun/itjun-fantasy-academy
+
+- name: itjun-steam-trophy
+  icon: /images/projects/itjun-steam-trophy.svg
+  tagline: 离全成就还差哪几个？
+  tagline_en: What’s left to unlock?
+  description: 在 Windows 上管理 Steam 成就。从游戏库打开一款游戏，查看解锁条件和进度，也可以修改成就状态和统计数据。
+  description_en: Manage Steam achievements on Windows. Pick a game to check unlock requirements, review your progress and edit achievements or stats.
+  platforms: Windows x64
+  stack: "C# / .NET 8 / WinUI 3"
+  website: https://itjun.github.io/itjun-steam-trophy/
+  repository: https://github.com/itjun/itjun-steam-trophy
